@@ -592,7 +592,7 @@
     document.querySelectorAll('[data-page]').forEach(a=>a.classList.toggle('current',a.dataset.page===id));
     document.body.classList.remove('menu-open');
     window.scrollTo(0,0);
-    history.replaceState(null,'',id==='home'?location.pathname:'#'+id);
+    try{history.replaceState(null,'','#'+id);}catch(e){/* sandboxed/srcdoc — ignore */}
   }
   document.querySelectorAll('[data-page]').forEach(a=>a.addEventListener('click',function(e){e.preventDefault();showPage(this.dataset.page);}));
   document.querySelectorAll('.faq-q').forEach(q=>q.addEventListener('click',()=>{
